@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<VBox xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" 
+      fx:controller="com.tudominio.pptmanager.InterfazController" spacing="10">
+    
+    <MenuBar>
+        <Menu text="Archivo">
+            <MenuItem text="Cargar presentación" onAction="#cargarPresentacion"/>
+            <MenuItem text="Salir" onAction="#salir"/>
+        </Menu>
+    </MenuBar>
+    
+    <HBox spacing="10" padding="10">
+        <VBox spacing="10" prefWidth="300">
+            <Label text="Presentaciones cargadas:" style="-fx-font-weight: bold;"/>
+            <ListView fx:id="listPresentaciones" prefHeight="200"/>
+            
+            <Label text="Búsqueda:" style="-fx-font-weight: bold;"/>
+            <HBox spacing="5">
+                <TextField fx:id="txtBusqueda" prefWidth="200"/>
+                <Button fx:id="btnBuscar" text="Buscar" onAction="#buscarTexto"/>
+            </HBox>
+        </VBox>
+        
+        <VBox spacing="10" prefWidth="300">
+            <Label text="Diapositivas/Resultados:" style="-fx-font-weight: bold;"/>
+            <ListView fx:id="listDiapositivas" prefHeight="300" 
+                     onMouseClicked="#mostrarContenidoDiapositiva"/>
+        </VBox>
+        
+        <VBox spacing="10">
+            <Label text="Contenido:" style="-fx-font-weight: bold;"/>
+            <TextArea fx:id="txtContenido" prefWidth="300" prefHeight="400" 
+                     wrapText="true" editable="false"/>
+        </VBox>
+    </HBox>
+    
+    <ProgressBar fx:id="progressBar" progress="0" prefWidth="100%"/>
+</VBox>
